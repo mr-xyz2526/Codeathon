@@ -139,7 +139,7 @@ Make questions conversational, realistic, and challenging. No numbering in the q
     
     try:
         completion = groq_client.chat.completions.create(
-            model="mixtral-8x7b-32768",
+            model="llama-3.3-70b-versatile",
             max_tokens=2000,
             messages=[
                 {"role": "user", "content": prompt}
@@ -227,7 +227,7 @@ JOB DESCRIPTION:
     
     try:
         completion = groq_client.chat.completions.create(
-            model="mixtral-8x7b-32768",
+            model="llama-3.3-70b-versatile",
             max_tokens=500,
             messages=[
                 {"role": "user", "content": prompt}
@@ -496,7 +496,7 @@ INTERVIEW ANSWERS:
     
     try:
         completion = groq_client.chat.completions.create(
-            model="mixtral-8x7b-32768",
+            model="llama-3.3-70b-versatile",
             max_tokens=500,
             messages=[
                 {"role": "user", "content": prompt}
