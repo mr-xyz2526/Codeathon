@@ -175,7 +175,7 @@ def convert_text_to_speech(text: str) -> bytes:
         text: Text to convert to speech
     
     Returns:
-        Audio bytes (MP3 format)
+        Audio bytes (MP3 format) or None if failed
     """
     url = f"https://api.elevenlabs.io/v1/text-to-speech/{ELEVENLABS_VOICE_ID}"
     
@@ -186,7 +186,7 @@ def convert_text_to_speech(text: str) -> bytes:
     
     data = {
         "text": text,
-        "model_id": "eleven_monolingual_v1",
+        "model_id": "eleven_flash_v2_5",
         "voice_settings": {
             "stability": 0.5,
             "similarity_boost": 0.75
@@ -196,10 +196,12 @@ def convert_text_to_speech(text: str) -> bytes:
     try:
         response = requests.post(url, json=data, headers=headers)
         if response.status_code != 200:
-            raise HTTPException(status_code=500, detail=f"ElevenLabs API error: {response.text}")
+            print(f"ElevenLabs TTS Warning: {response.text}") # Log but don't crash
+            return None
         return response.content
     except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Text-to-speech conversion failed: {str(e)}")
+        print(f"ElevenLabs TTS Error: {str(e)}") # Log but don't crash
+        return None
 
 
 def calculate_resume_job_match(resume: str, job_description: str) -> float:
@@ -318,20 +320,21 @@ async def analyze_resume_and_job(
         
         # Convert each question to speech and prepare response
         questions_with_audio = []
+        import base64
+        
         for q in questions:
-            # Generate audio
+            # Generate audio (returns None if failed)
             audio_bytes = convert_text_to_speech(q["question_text"])
             
-            # Store audio URL (in real scenario, upload to storage)
-            # For now, we'll pass audio bytes as base64 in response
-            import base64
-            audio_base64 = base64.b64encode(audio_bytes).decode('utf-8')
+            audio_base64 = None
+            if audio_bytes:
+                audio_base64 = base64.b64encode(audio_bytes).decode('utf-8')
             
             questions_with_audio.append({
                 "question_number": q["question_number"],
                 "question_text": q["question_text"],
                 "question_type": q.get("type", "technical"),
-                "audio_base64": audio_base64  # Audio data in base64
+                "audio_base64": audio_base64  # Can be None if TTS failed
             })
         
         return {
