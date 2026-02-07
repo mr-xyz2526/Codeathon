@@ -1,0 +1,38 @@
+Job Title: Data Analyst
+Location: Remote / Hybrid
+Experience: 3–6 Years
+
+Job Summary
+We are looking for a Data Analyst with strong experience in banking systems, data analysis, and reporting. The candidate will work closely with technical and business teams to analyze data, support banking applications, and deliver insights that improve operational efficiency and decision‑making.
+
+Key Responsibilities
+Analyze large datasets related to banking and financial applications
+Write complex SQL queries for data extraction, validation, and reporting
+Use Python for data cleaning, transformation, and analysis
+Support core banking and e‑channels applications
+Monitor data quality, identify inconsistencies, and resolve issues
+Prepare daily, monthly, and ad‑hoc reports for stakeholders
+Perform root cause analysis for production data issues
+Collaborate with cross‑functional teams (IT, business, operations)
+Document data flows, processes, and analytical findings
+Participate in system enhancements and data migration activities
+
+Required Skills
+Strong knowledge of SQL (Oracle / PostgreSQL)
+Experience with Python for data analysis
+Hands‑on experience in banking or financial systems
+Knowledge of data validation, reconciliation, and reporting
+Strong analytical and problem‑solving skills
+Good verbal and written communication skills
+
+Preferred Skills
+Experience with Power BI / Tableau
+Understanding of core banking applications
+Knowledge of ETL processes
+Experience handling production incidents and support tickets
+
+Evaluation Focus (For Interview Agent Testing)
+Resume suitability for banking data roles
+Communication clarity
+Problem‑solving and analytical thinking
+Confidence and explanation skills

@@ -1,0 +1,59 @@
+KEVIN SCOTT
+DATA ANALYST
+
+CONTACT
+Email: kevin@resumekraft.com
+Phone: 202-555-0120
+Location: Chicago, Illinois, US
+LinkedIn: linkedin.com/in/resumekraft
+
+SUMMARY
+A very disciplined, Result-driven and Details-oriented IT professional with vast experience in Data Analysis and Processing, Correlating Application analysis and support, e-channels switch configuration and support, Data/switch Administration Management and Network configuration and support.
+
+SKILLS
+- Data Analytics
+- Database (Query Tables: Oracle, SQL, PostgreSQL, Tool)
+- Python: Data/script Programming Language
+- MS tools: Analytics tool: MS Excel, Power BI
+- RAM/DDR: Workbench for Modeling and modifying Frontend Screens
+- ETL/OBIEE's Process
+- Good understanding of Operational rules
+- Strong Analytical and Presentation skills
+- Excellent communication skills, written and spoken
+- Configuration of Systems and Networks
+- Troubleshooting of equipments
+- Data Management and Process modeling
+- Escalation and Coordination skills
+- Organizational and Presentation skills
+- Interpersonal and Negotiation skills
+
+LANGUAGES
+English - Fluent
+French - Fluent
+Arabic - Fluent
+German - Fluent
+
+EXPERIENCE
+
+Senior Correlating Application Technical/Functional Analyst (Team Lead)
+Jan 2011 - Present
+Manage Engine
+
+- Gather and Analyze IT Infrastructure design and correcting Application codules issues;
+- Disaster recovery failures;
+- Configuring/Deploying/configuring the e-channels switch
+- Analyzing and Correlating Accounting, Rates and changes maintenances on the correlating application;
+- Configuration and Installation/deployment of POS/BS application on end-side;
+- Analyzing and Reporting;
+- Analyzing and deactivating Business products functional
+- Data elements to meet the organizational's project/product goals;
+- Analyzing and Correlating to ensure the Application codules integrity, consistency and Data correction
+- Weekly presentation of Application Tool-has and files, believe the Correlating and Based (CCR) and subsequent deployment to production;
+- Finalize business requirements;
+- Performing gap analysis and highlighting areas of necessary improvement;
+- Analyzing and Support: Analysis and resolution of all E-channel issues on the Switch Interface gateway
+- Analyzing user functional issues and proficiency solution
+- Analyzing and Correlating Application codules and changes (prepare materials) to 1st level support staff and Users;
+- PM of cycle (End of day/End of month/End of Year) Data Processing: Analyzing and resolving FUBS EOD data issues over the night during End of cycle run
+- Analyzing and Correlating Daily/Weekly/Monthly RAVEN for Management, Head office/Branch users/K- analysis for business decision. Developing report scripts for upload on the Business Intelligence (BI) server;
+- Critical analysis of escalated incidents on Manage Engine, attending to user queries and providing solutions in a timely and adequate manner.
