@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice-Based Mock Interview Agent</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner" class="loading-spinner" style="display: none;">
+        <div class="spinner"></div>
+        <p>Processing...</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- SCREEN 1: RESUME & JOB DESCRIPTION UPLOAD -->
+    <!-- ============================================================ -->
+    <div id="screen1" class="screen active">
+        <div class="container">
+            <h1>📋 Voice-Based Mock Interview</h1>
+            <p class="subtitle">Upload your resume and job description to start the interview</p>
+
+            <form id="uploadForm" enctype="multipart/form-data">
+                <!-- Candidate Information -->
+                <div class="form-group">
+                    <label for="candidateName">Your Full Name</label>
+                    <input 
+                        type="text" 
+                        id="candidateName" 
+                        placeholder="John Doe" 
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="candidateEmail">Your Email</label>
+                    <input 
+                        type="email" 
+                        id="candidateEmail" 
+                        placeholder="john@example.com" 
+                        required
+                    >
+                </div>
+
+                <!-- Resume Upload -->
+                <div class="form-group">
+                    <label for="resumeFile">Upload Resume (PDF or Text)</label>
+                    <input 
+                        type="file" 
+                        id="resumeFile" 
+                        accept=".pdf,.txt,.doc,.docx" 
+                        required
+                    >
+                    <small>Supported: PDF, TXT, DOC, DOCX</small>
+                </div>
+
+                <!-- Job Description -->
+                <div class="form-group">
+                    <label for="jobDescription">Paste Job Description</label>
+                    <textarea 
+                        id="jobDescription" 
+                        placeholder="Paste the complete job description here..." 
+                        rows="6"
+                        required
+                    ></textarea>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="btn btn-primary" id="analyzeBtn">
+                    📊 Analyze & Start Interview
+                </button>
+            </form>
+
+            <!-- Error Message Display -->
+            <div id="errorMessage" class="error-message" style="display: none;"></div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- SCREEN 2: INTERVIEW SCREEN -->
+    <!-- ============================================================ -->
+    <div id="screen2" class="screen">
+        <div class="container interview-container">
+            <!-- Header with progress -->
+            <div class="interview-header">
+                <h1>🎤 Interview in Progress</h1>
+                <div class="progress-bar">
+                    <div id="progressFill" class="progress-fill"></div>
+                </div>
+                <p id="questionCounter">Question <span id="currentQuestion">1</span> of <span id="totalQuestions">10</span></p>
+            </div>
+
+            <!-- Question Display -->
+            <div class="question-section">
+                <h2 id="questionText">Loading question...</h2>
+                <p id="questionType" class="question-type"></p>
+            </div>
+
+            <!-- Audio Player for Question -->
+            <div class="audio-section">
+                <button id="playAudioBtn" class="btn btn-secondary">
+                    🔊 Play Question Audio
+                </button>
+                <div id="audioPlayer"></div>
+            </div>
+
+            <!-- Answer Recording Section -->
+            <div class="answer-section">
+                <h3>Your Answer</h3>
+                
+                <!-- Recording Status -->
+                <div id="recordingStatus" class="recording-status">
+                    <p id="statusText">Ready to record</p>
+                    <div id="recordingTimer" class="timer">00:00</div>
+                </div>
+
+                <!-- Record Button -->
+                <button id="recordBtn" class="btn btn-record">
+                    🎙️ Start Recording
+                </button>
+
+                <!-- Transcribed Answer Display -->
+                <div id="answerTranscript" class="answer-transcript" style="display: none;">
+                    <h4>Your Transcribed Answer:</h4>
+                    <p id="transcriptText"></p>
+                </div>
+
+                <!-- Manual Answer Input (Fallback) -->
+                <textarea 
+                    id="manualAnswer" 
+                    class="manual-answer" 
+                    placeholder="Or type your answer here..." 
+                    rows="4"
+                    style="display: none;"
+                ></textarea>
+
+                <!-- Submit Answer Button -->
+                <button id="submitAnswerBtn" class="btn btn-primary" style="display: none;">
+                    ➜ Submit Answer & Next Question
+                </button>
+            </div>
+
+            <!-- Debugging Info -->
+            <div id="debugInfo" class="debug-info" style="display: none;">
+                <p><strong>Interview ID:</strong> <span id="debugInterviewId"></span></p>
+                <p><strong>Recorded Text:</strong> <span id="debugTranscript"></span></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- SCREEN 3: SUMMARY & RESULTS -->
+    <!-- ============================================================ -->
+    <div id="screen3" class="screen">
+        <div class="container summary-container">
+            <h1>✅ Interview Complete!</h1>
+            <p class="subtitle">Here's your interview summary and evaluation</p>
+
+            <!-- Candidate Info -->
+            <div class="summary-section">
+                <h2>📝 Candidate Information</h2>
+                <p><strong>Name:</strong> <span id="summaryName"></span></p>
+                <p><strong>Email:</strong> <span id="summaryEmail"></span></p>
+                <p><strong>Resume-Job Match:</strong> <span id="summaryMatch">-</span>%</p>
+            </div>
+
+            <!-- Scores -->
+            <div class="summary-section scores-grid">
+                <h2>📊 Evaluation Scores (0-10)</h2>
+                
+                <div class="score-card">
+                    <h3>Resume Fit</h3>
+                    <div class="score-value" id="scoreResumeFit">-</div>
+                </div>
+
+                <div class="score-card">
+                    <h3>Communication</h3>
+                    <div class="score-value" id="scoreCommunication">-</div>
+                </div>
+
+                <div class="score-card">
+                    <h3>Problem Solving</h3>
+                    <div class="score-value" id="scoreProblemSolving">-</div>
+                </div>
+
+                <div class="score-card">
+                    <h3>Confidence</h3>
+                    <div class="score-value" id="scoreConfidence">-</div>
+                </div>
+
+                <div class="score-card overall">
+                    <h3>Overall Score</h3>
+                    <div class="score-value" id="scoreOverall">-</div>
+                </div>
+            </div>
+
+            <!-- Feedback -->
+            <div class="summary-section">
+                <h2>💬 Feedback</h2>
+                <p id="summaryFeedback">-</p>
+            </div>
+
+            <!-- Questions & Answers -->
+            <div class="summary-section">
+                <h2>🎯 All Questions & Answers</h2>
+                <div id="qaList"></div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="button-group">
+                <button onclick="downloadSummary()" class="btn btn-secondary">
+                    📥 Download Summary
+                </button>
+                <button onclick="restartInterview()" class="btn btn-primary">
+                    🔄 Start New Interview
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
